@@ -18,7 +18,7 @@ plt.rcParams['axes.unicode_minus'] = False
 
 ## ETL extrace transform load 数仓
 
-df = pd.read_csv("./3.数据/1960-2019全球GDP数据.csv", encoding = "gbk")
+df = pd.read_csv("../Datasets/1960-2019全球GDP数据.csv", encoding = "gbk")
 
 china_df = df[df.country == '中国']
 china_df.set_index('year', inplace=True)
@@ -84,7 +84,7 @@ print(s5)
 ## 创建一个DataFrame对象
 
 # 方式1 使用现成的CSV文件
-csv_df = pd.read_csv('3.数据/movie.csv')
+csv_df = pd.read_csv('../Datasets/movie.csv')
 
 ## 1.准备数据集
 
@@ -208,18 +208,47 @@ categories = pd.Series(['apple', 'banana', 'orange', 'mango'], dtype='category')
 
 ## Pandas基本数据操作
 ## 案例 股票数据
-Stock_data = pd.read_csv('3.数据/stock_day.csv')
-print(Stock_data)
+Stock_data = pd.read_csv('../Datasets/stock_day.csv')
 
 ##在载入表之后，会发现有些内容是不会用到的，可以删除一些列（在Python对象里面删）
 Stock_data = Stock_data.drop(['ma5', 'ma10', 'ma20', 'v_ma5', 'v_ma10', 'v_ma20'], axis=1)
+# 1是列，0是行，axis还可以填入rows以及columns
+# Stock_data.drop(columns=['ma5', 'ma10', 'ma20', 'v_ma5', 'v_ma10', 'v_ma20'], inplace=True)
+# inplace=True的意义就是代替赋值操作。
+# Stock_data.info()
+# Stock_data.describe()
+# print(Stock_data)
+
+## 这边删除对了和axis没有关系，因为你标注了删的是columns而不是index，所以axis在这边就没有意义了。
+
 
 ## 索引操作
 ## 1.直接使用行列索引（先列后行）
-Stock_data[]
+print(Stock_data['high']['2018-02-27'])
+print(Stock_data['open']) # 这边返回的是一个Series对象。
+# print(Stock_data['2018-02-27']) # KEYERROR 没有行的概念
+## 这边的stock_data是一个df
+## 两个坐标可以确认一个值
+
+## 2. 结合loc以及iloc使用索引
+## loc是行索引和列索引获取元素 iloc根据列行号获取元素。
+print(Stock_data.loc['2018-02-27':'2018-02-14', 'open':'high'])
+print(Stock_data.iloc[0 : 5, 0 : 2]) ## 包左不包右
+## 这两句话是一样的
 
 
+## 3.赋值操作。
+Stock_data.close = 1
+Stock_data['close'] = 1
 
+## 排序操作
+## sort_values(by=, ascending=)
+# 根据什么进行排序，升序还是降序 可以排序DF以及Series
+
+## 按照多个键进行排序
+## 第一个一样，按照第二个排序、
+
+## 使用sort_index对索引进行排序
 
 
 
