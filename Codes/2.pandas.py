@@ -236,19 +236,39 @@ print(Stock_data.loc['2018-02-27':'2018-02-14', 'open':'high'])
 print(Stock_data.iloc[0 : 5, 0 : 2]) ## 包左不包右
 ## 这两句话是一样的
 
-
-## 3.赋值操作。
-Stock_data.close = 1
-Stock_data['close'] = 1
-
 ## 排序操作
 ## sort_values(by=, ascending=)
 # 根据什么进行排序，升序还是降序 可以排序DF以及Series
 
-## 按照多个键进行排序
+## 按照多个键进行排序，多个键的顺序不同
 ## 第一个一样，按照第二个排序、
 
-## 使用sort_index对索引进行排序
+## 还使用sort_index对索引进行排序
+
+# Stock_data.reset_index(drop=False, inplace=True)
+# Stock_data.rename(columns={'index':'date'}, inplace=True)
+#
+# print(Stock_data.sort_values(by='date', ascending=False))
+
+# print(Stock_data.sort_values(by='open', ascending=True))
+print(Stock_data.sort_values(by=['open', 'high'], ascending=[False, True]))
+# 可以根据两个不同的标准进行排序，升序降序也可以改变
+
+## 按照索引排序
+print(Stock_data.sort_index()) # 默认升序，按照值排序也是默认升序
+
+## 将Series按照值/索引排序
+print(Stock_data['close'].sort_index(ascending=True))
+print(Stock_data['close'].sort_values(ascending=False))
+
+## 3.赋值操作。
+Stock_data.close = 1 ## 更简单，但是在字段有空格等特殊情况时不行 max value
+Stock_data['close'] = 1 # 将这一列赋值成1
+
+
+## DataFrame运算
+
+
 
 
 

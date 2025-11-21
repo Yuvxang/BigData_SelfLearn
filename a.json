@@ -1,6 +1,0 @@
-{
-  "services": [{
-    "service_id": "test",
-    "properties": {"temp":70, "hum":30}
-  }]
-}
